@@ -4,6 +4,8 @@ A browser extension that hides Marvel and *Avengers: Doomsday* spoilers. Unoffic
 
 ## Install
 
+Downloads and steps: **https://roshanrobinroy-eng.github.io/spoiler-shield/**
+
 **Chrome, Brave, Edge, Opera, Arc**
 1. Open `chrome://extensions` (Brave: `brave://extensions`).
 2. Turn on **Developer mode**, click **Load unpacked**, choose the `extension` folder.
