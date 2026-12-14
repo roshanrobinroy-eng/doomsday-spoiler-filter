@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Spoiler Shield</title>
+<style>
+  body { width: 320px; margin: 0 auto; padding: 14px; font: 14px system-ui, sans-serif; background: #14161c; color: #e8e9ee; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  label { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: 9px 0; }
+  textarea { width: 100%; box-sizing: border-box; height: 54px; background: #1f222b; color: inherit; border: 1px solid #3a3e4b; border-radius: 6px; padding: 6px; }
+  select, button { background: #262a35; color: inherit; border: 1px solid #3a3e4b; border-radius: 6px; padding: 5px 8px; }
+  small { color: #9a9eab; }
+  .block { display: block; }
+</style>
+<h1>🛡 Spoiler Shield</h1>
+<small id="status">Marvel and Doomsday filter</small>
+<label>Protection on <input type="checkbox" id="enabled"></label>
+<label>Strength <select id="mode"><option value="max">Maximum</option><option value="balanced">Balanced</option></select></label>
+<label>Hidden posts <select id="style"><option value="cover">Show a placeholder</option><option value="remove">Remove completely</option></select></label>
+<label>Hide all YouTube and Reddit comments <input type="checkbox" id="hideComments"></label>
+<label>Block Shorts, Reels, Explore, TikTok <input type="checkbox" id="blankFeeds"></label>
+<label>Blur all thumbnails and images <input type="checkbox" id="blurImages"></label>
+<label>Block cast and crew names <input type="checkbox" id="cast"></label>
+<label class="block">Extra words to block (one per line)<textarea id="custom"></textarea></label>
+<label class="block">Phrases to ignore (one per line)<textarea id="allow"></textarea></label>
+<button id="site" hidden></button>
+<script src="matcher.js"></script>
+<script src="popup.js"></script>

@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Feed test</title>
+<script>window.SS_TEST_HOST = new URLSearchParams(location.search).get("host") || "youtube.com";</script>
+<script src="../extension/terms.js"></script>
+<script src="../extension/matcher.js"></script>
+<script src="../extension/content.js"></script>
+<body style="font-family:system-ui">
+<ytd-rich-item-renderer id="bad" style="display:block;width:320px;padding:8px"><a href="/watch?v=1" title="Avengers Doomsday leaked ending">Avengers Doomsday leaked ending</a></ytd-rich-item-renderer>
+<ytd-rich-item-renderer id="good" style="display:block;width:320px;padding:8px"><a href="/watch?v=2">Sourdough for beginners</a></ytd-rich-item-renderer>
+<ytd-rich-item-renderer id="channel" style="display:block;width:320px;padding:8px"><a href="/@MarvelStudios"><img alt="" width="40"></a> You won't believe this</ytd-rich-item-renderer>
+<ytd-comments id="comments">comment section</ytd-comments>
+<div><p id="loose">He dies at the end of Doomsday</p><p id="fine">Nothing to see</p><figure id="pic"><img alt="Doctor Doom poster" width="40" height="40"></figure></div>
+<div id="later"></div>

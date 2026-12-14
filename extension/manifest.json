@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Spoiler Shield: Marvel & Doomsday",
+  "version": "1.0.0",
+  "description": "Hides Marvel and Avengers: Doomsday posts, videos, comments and pages before you see them.",
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["terms.js", "matcher.js", "content.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }],
+  "action": { "default_popup": "popup.html", "default_title": "Spoiler Shield", "default_icon": "icon.png" },
+  "options_ui": { "page": "popup.html", "open_in_tab": true },
+  "icons": { "128": "icon.png" },
+  "browser_specific_settings": { "gecko": { "id": "spoiler-shield@local", "strict_min_version": "121.0" } }
+}

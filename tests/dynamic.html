@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Feed test</title>
+<script>window.SS_TEST_HOST = "youtube.com";</script>
+<script src="../extension/terms.js"></script>
+<script src="../extension/matcher.js"></script>
+<script src="../extension/content.js"></script>
+<body><div id="feed"></div><pre id="result"></pre>
+<script>
+const wait = () => new Promise((r) => setTimeout(r, 500));
+(async () => {
+  const out = [];
+  const card = document.createElement("ytd-video-renderer");
+  const title = document.createElement("span");
+  card.append(title); feed.append(card);
+  await wait(); out.push("empty card: " + card.dataset.ss);
+  title.textContent = "Avengers Doomsday ending";
+  await wait(); out.push("late title: " + card.dataset.ss);
+  title.textContent = "Cooking pasta";
+  await wait(); out.push("reused for safe video: " + card.dataset.ss);
+  title.textContent = "Doctor Doom reveal";
+  await wait(); card.click(); card.click(); out.push("after two clicks: " + card.dataset.ss);
+  title.textContent = "Spider-Man cameo";
+  await wait(); out.push("reused after reveal: " + card.dataset.ss);
+  out.push("cover before: " + !!document.getElementById("ss-cover"));
+  document.title = "Avengers: Doomsday ending explained";
+  await wait(); out.push("cover after spoiler title: " + !!document.getElementById("ss-cover"));
+  document.title = "Home";
+  await wait(); out.push("cover after leaving: " + !!document.getElementById("ss-cover"));
+  result.textContent = out.join("\n");
+})();
+</script>
