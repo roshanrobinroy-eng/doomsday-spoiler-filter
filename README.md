@@ -1,10 +1,10 @@
-# Spoiler Shield: Marvel & Doomsday
+# Doomsday Spoiler Filter
 
-A browser extension that hides Marvel and *Avengers: Doomsday* spoilers. Unofficial fan project, not affiliated with Marvel or Disney.
+A free Avengers: Doomsday spoiler blocker. This browser extension hides Marvel and *Avengers: Doomsday* spoilers. Unofficial fan project, not affiliated with Marvel or Disney.
 
 ## Install
 
-Downloads and steps: **https://roshanrobinroy-eng.github.io/spoiler-shield/**
+Downloads and steps: **https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/**
 
 **Chrome, Brave, Edge, Opera, Arc**
 1. Open `chrome://extensions` (Brave: `brave://extensions`).

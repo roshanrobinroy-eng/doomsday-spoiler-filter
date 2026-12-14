@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Spoiler Shield: Marvel & Doomsday
+// @name         Doomsday Spoiler Filter
 // @version      1.0.0
 // @match        *://*/*
 // @description  Hides Marvel and Doomsday spoilers.
@@ -279,7 +279,7 @@ globalThis.SS_createMatcher = function (settings) {
     cover = document.createElement("div");
     cover.id = "ss-cover";
     const msg = document.createElement("div");
-    msg.textContent = feed ? "🛡 This picture feed is off while Spoiler Shield is on." : "🛡 Spoiler Shield blocked this page.";
+    msg.textContent = feed ? "🛡 This picture feed is off while Doomsday Spoiler Filter is on." : "🛡 Doomsday Spoiler Filter blocked this page.";
     const back = document.createElement("button");
     back.textContent = "Go back";
     back.onclick = () => (history.length > 1 ? history.back() : location.assign("about:blank"));

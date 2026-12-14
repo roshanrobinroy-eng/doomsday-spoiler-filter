@@ -4,7 +4,7 @@ root = pathlib.Path(__file__).parent
 ext, dist = root / "extension", root / "docs"
 dist.mkdir(exist_ok=True)
 header = """// ==UserScript==
-// @name         Spoiler Shield: Marvel & Doomsday
+// @name         Doomsday Spoiler Filter
 // @version      1.0.0
 // @match        *://*/*
 // @description  Hides Marvel and Doomsday spoilers.
