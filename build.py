@@ -18,6 +18,8 @@ body = "\n".join((ext / f).read_text() for f in ("terms.js", "matcher.js", "cont
 safari = root / "safari"
 safari.mkdir(exist_ok=True)
 (safari / "spoiler-shield.user.js").write_text(header + body)
+# Userscripts does not look in subfolders, so keep a copy here too.
+(root / "spoiler-shield.user.js").write_text(header + body)
 with zipfile.ZipFile(dist / "spoiler-shield.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(ext.iterdir()):
         z.write(f, f.name)

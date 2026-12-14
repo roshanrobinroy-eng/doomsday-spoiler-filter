@@ -1,2 +1,5 @@
 safari/
 .DS_Store
+/spoiler-shield.user.js
+tutorial/*-preview.png
+tutorial/*.mp4

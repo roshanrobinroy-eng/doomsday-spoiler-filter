@@ -1,0 +1,13 @@
+TITLE
+How to Avoid Avengers: Doomsday Spoilers (Free Spoiler Filter)
+
+DESCRIPTION
+Stay spoiler free until you've seen Avengers: Doomsday. Quick phone habits, plus a free browser filter for desktop and iPhone.
+
+Filter and install steps: https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/
+
+0:00 Quick tips
+0:44 Desktop setup
+2:03 iPhone setup
+
+Unofficial fan project. Not affiliated with Marvel or Disney. The filter reads text, so it cannot catch everything.
