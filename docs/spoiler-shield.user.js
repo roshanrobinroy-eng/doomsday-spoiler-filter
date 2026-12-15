@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Doomsday Spoiler Filter
-// @version      1.0.1
+// @version      1.0.2
 // @updateURL    https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
 // @downloadURL  https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
 // @match        *://*/*
@@ -148,7 +148,8 @@ globalThis.SS_createMatcher = function (settings) {
         "ytd-comment-thread-renderer", "ytd-reel-item-renderer", "ytm-shorts-lockup-view-model",
         "ytd-notification-renderer", "ytd-post-renderer", "ytd-backstage-post-thread-renderer",
         "ytm-video-with-context-renderer", "ytm-rich-item-renderer", "ytm-compact-video-renderer",
-        "ytm-comment-thread-renderer", ".ytSuggestionComponentSuggestion", ".ytp-ce-element", ".ytp-videowall-still",
+        "ytm-comment-thread-renderer",
+        "ytm-backstage-post-thread-renderer", "ytm-backstage-post-renderer", "ytm-post-renderer", ".ytSuggestionComponentSuggestion", ".ytp-ce-element", ".ytp-videowall-still",
         ".ytp-modern-videowall-still"],
       comments: "ytd-comments, ytm-comment-section-renderer, ytm-comments-entry-point-header-renderer",
       feeds: /^\/shorts/, shelves: "ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-reel-shelf-renderer",
