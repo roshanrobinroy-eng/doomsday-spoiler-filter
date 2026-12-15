@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Doomsday Spoiler Filter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Spoiler blocker for Avengers: Doomsday. Hides Marvel and Doomsday posts, videos, comments and pages before you see them.",
   "permissions": ["storage"],
   "content_scripts": [{

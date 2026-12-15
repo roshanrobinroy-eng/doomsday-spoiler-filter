@@ -1,6 +1,8 @@
 // ==UserScript==
 // @name         Doomsday Spoiler Filter
-// @version      1.0.0
+// @version      1.0.1
+// @updateURL    https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
+// @downloadURL  https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
 // @match        *://*/*
 // @description  Hides Marvel and Doomsday spoilers.
 // @run-at       document-start
@@ -19,7 +21,34 @@ globalThis.SS_TERMS = {
     "reed richards", "sue storm", "invisible woman", "johnny storm", "human torch", "ben grimm", "franklin richards",
     "peggy carter", "steve rogers", "tony stark", "peter parker", "sam wilson", "bucky barnes", "bruce banner",
     "wakanda", "shuri", "namor", "talokan", "quantumania", "wandavision", "daredevil", "punisher", "galactus",
-    "infinity stone", "infinity war", "endgame", "thanos", "wong", "mbaku", "m'baku"
+    "vengadores", "vingadores", "infinity stone", "infinity war", "endgame", "thanos", "wong", "mbaku", "m'baku"
+  ],
+  // Other scripts. Matched anywhere, because many of these languages do not put spaces between words.
+  other: [
+    // Chinese (traditional and simplified)
+    "漫威", "復仇者", "复仇者", "末日崛起", "末日博士", "蜘蛛人", "蜘蛛俠", "蜘蛛侠", "鋼鐵人", "钢铁侠", "美國隊長", "美国队长",
+    "雷神索爾", "雷神索尔", "X戰警", "X战警", "驚奇4超人", "神奇四侠", "神奇4侠", "秘密戰爭", "秘密战争", "小勞勃道尼", "小罗伯特·唐尼",
+    // Japanese
+    "マーベル", "アベンジャーズ", "ドゥームズデイ", "ドクター・ドゥーム", "スパイダーマン",
+    // Korean
+    "어벤져스", "둠스데이", "마블 스튜디오", "마블 영화", "닥터 둠", "스파이더맨",
+    // Hindi and Marathi
+    "मार्वल", "अवेंजर्स", "एवेंजर्स", "डूम्सडे", "डॉक्टर डूम", "स्पाइडर मैन",
+    // Tamil, Telugu, Malayalam, Kannada, Bengali
+    "மார்வெல்", "அவெஞ்சர்ஸ்", "டூம்ஸ்டே", "మార్వెల్", "అవెంజర్స్", "డూమ్స్‌డే",
+    "മാർവൽ", "മാര്‍വല്‍", "അവഞ്ചേഴ്സ്", "അവെഞ്ചേഴ്സ്", "ഡൂംസ്ഡേ", "ಮಾರ್ವೆಲ್", "ಅವೆಂಜರ್ಸ್", "মার্ভেল", "অ্যাভেঞ্জার্স",
+    // Russian, Arabic, Thai
+    "марвел", "мстител", "доктор дум", "مارفل", "المنتقمون", "المنتقمين", "มาร์เวล", "อเวนเจอร์",
+    // Ukrainian, Serbian, Bulgarian, Greek, Hebrew
+    "месники", "осветници", "отмъстителите", "μάρβελ", "εκδικητές", "מארוול", "מארוול", "הנוקמים",
+    // Persian, Urdu
+    "مارول", "مارْوِل", "انتقام‌جویان", "ایونجرز", "اونجرز",
+    // Punjabi, Gujarati, Odia, Sinhala
+    "ਮਾਰਵਲ", "ਅਵੈਂਜਰਸ", "માર્વેલ", "એવેન્જર્સ", "ମାର୍ଭେଲ", "ආවෙන්ජර්ස්", "ඇවෙන්ජර්ස්",
+    // Georgian, Armenian, Amharic
+    "მარველ", "შურისმაძიებლები", "Մարվել", "ማርቭል",
+    // Hungarian, Turkish, Vietnamese, Lithuanian, Latvian, Icelandic
+    "bosszúállók", "yenilmezler", "biệt đội báo thù", "keršytojai", "atriebēji"
   ],
   // Short or shared names: blocked in Maximum mode; Balanced mode wants supporting evidence.
   names: [
@@ -55,7 +84,7 @@ globalThis.SS_DEFAULTS = {
 globalThis.SS_createMatcher = function (settings) {
   const T = globalThis.SS_TERMS;
   const norm = (s) => String(s || "").normalize("NFKD")
-    .replace(/[\p{M}­​-‏⁠﻿]/gu, "")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1").replace(/[­​-‏⁠﻿]/g, "")
     .replace(/[‘’]/g, "'").toLowerCase();
   const source = (term) => norm(term).trim().split(/\s+/)
     .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\-_.:]*");
@@ -67,16 +96,23 @@ globalThis.SS_createMatcher = function (settings) {
   };
 
   const max = settings.mode !== "balanced";
-  const strong = compile([...T.strong, ...(settings.cast ? T.cast : []), ...(max ? T.maxOnly : []), ...(settings.custom || [])]);
+  const latin = (t) => /\p{Script=Latin}|^[\d\s]+$/u.test(t);
+  const custom = (settings.custom || []).filter((t) => t && t.trim());
+  const strong = compile([...T.strong, ...(settings.cast ? T.cast : []), ...(max ? T.maxOnly : []), ...custom.filter(latin)]);
   const names = compile(T.names);
   const common = compile(T.common);
   const context = compile(T.context);
   const allow = compile(settings.allow || []);
   const roots = new RegExp(T.roots.join("|").replace("marvel|", "marvel(?!l?ous)|"));
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const other = new RegExp([...T.other, ...custom.filter((t) => !latin(t))].map((t) => escape(norm(t).trim())).join("|"), "u");
+  // Regional channels: MarvelTW, Marvel India, MarvelJP...
+  const channel = /(?<![\p{L}\p{N}])marvel(?:tw|hk|in|india|uk|jp|japan|kr|korea|es|la|latam|br|brasil|fr|de|it|anz|ph|sg|my|id|th|me|studios|entertainment)(?!\p{L})/u;
   const hits = (re, s) => new Set(s.match(re) || []).size;
 
   function check(text) {
     if (strong && hits(strong, text)) return true;
+    if (other.test(text) || channel.test(text)) return true;
     for (const tag of text.match(/[#@/][\p{L}\p{N}_\-]+/gu) || []) {
       if (roots.test(tag.replace(/[-_]/g, ""))) return true;
     }
@@ -220,7 +256,7 @@ globalThis.SS_createMatcher = function (settings) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = root.nodeType === 3 ? root : walker.nextNode(); n; n = walker.nextNode()) {
       const parent = n.parentElement;
-      if (parent && n.nodeValue.trim().length > 2 && !SKIP.test(parent.tagName) && !containerOf(parent)
+      if (parent && n.nodeValue.trim().length > 1 && !SKIP.test(parent.tagName) && !containerOf(parent)
           && !parent.closest('#ss-cover, [contenteditable="true"], title, [data-ss="blocked"], [data-ss="shown"]')
           && matches(n.nodeValue)) {
         const target = parent.closest(GENERIC) || parent;

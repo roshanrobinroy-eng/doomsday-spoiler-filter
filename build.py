@@ -5,7 +5,9 @@ ext, dist = root / "extension", root / "docs"
 dist.mkdir(exist_ok=True)
 header = """// ==UserScript==
 // @name         Doomsday Spoiler Filter
-// @version      1.0.0
+// @version      1.0.1
+// @updateURL    https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
+// @downloadURL  https://roshanrobinroy-eng.github.io/doomsday-spoiler-filter/spoiler-shield.user.js
 // @match        *://*/*
 // @description  Hides Marvel and Doomsday spoilers.
 // @run-at       document-start

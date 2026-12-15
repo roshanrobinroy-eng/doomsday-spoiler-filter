@@ -122,7 +122,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = root.nodeType === 3 ? root : walker.nextNode(); n; n = walker.nextNode()) {
       const parent = n.parentElement;
-      if (parent && n.nodeValue.trim().length > 2 && !SKIP.test(parent.tagName) && !containerOf(parent)
+      if (parent && n.nodeValue.trim().length > 1 && !SKIP.test(parent.tagName) && !containerOf(parent)
           && !parent.closest('#ss-cover, [contenteditable="true"], title, [data-ss="blocked"], [data-ss="shown"]')
           && matches(n.nodeValue)) {
         const target = parent.closest(GENERIC) || parent;
